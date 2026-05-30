@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  ia-vector-db:
+    image: pgvector/pgvector:pg16
+    container_name: ia-vector-db-lucas
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: dev_admin
+      POSTGRES_PASSWORD: SecureVectorPass2026
+      POSTGRES_DB: ai_knowledge_db
+    volumes:
+      - pg_vector_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - ai_network
+
+volumes:
+  pg_vector_data:
+    driver: local
+
+networks:
+  ai_network:
+    driver: bridge
